@@ -1,0 +1,200 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:properties="clr-namespace:NINAWeatherPlugin.Properties"
+    x:Class="NINAWeatherPlugin.Options">
+
+    <!-- Options page for the plugin - naming pattern: <PluginName>_Options -->
+    <DataTemplate x:Key="NINA Weather Plugin_Options">
+        <StackPanel Orientation="Vertical" Margin="10">
+
+            <!-- Header -->
+            <TextBlock Text="Weather API Configuration" 
+                       FontSize="16" 
+                       FontWeight="Bold" 
+                       Margin="0,0,0,20"/>
+
+            <!-- API Provider Selection -->
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="API Provider:" 
+                           VerticalAlignment="Center"/>
+                <ComboBox Grid.Column="1" 
+                          SelectedItem="{Binding Source={x:Static properties:Settings.Default}, Path=ApiProvider, Mode=TwoWay}">
+                    <ComboBoxItem Content="OpenWeatherMap" IsSelected="True"/>
+                </ComboBox>
+            </Grid>
+
+            <!-- API Key -->
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="API Key:" 
+                           VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" 
+                         Text="{Binding Source={x:Static properties:Settings.Default}, Path=ApiKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <!-- Info text for API key -->
+            <TextBlock TextWrapping="Wrap" 
+                       Margin="150,0,0,15" 
+                       Foreground="Gray"
+                       FontSize="11">
+                Get your free API key from: https://openweathermap.org/api
+            </TextBlock>
+
+            <!-- Location Section -->
+            <TextBlock Text="Location" 
+                       FontSize="14" 
+                       FontWeight="Bold" 
+                       Margin="0,10,0,10"/>
+
+            <!-- Latitude -->
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Latitude:" 
+                           VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" 
+                         Text="{Binding Source={x:Static properties:Settings.Default}, Path=Latitude, Mode=TwoWay}"/>
+            </Grid>
+
+            <!-- Longitude -->
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Longitude:" 
+                           VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" 
+                         Text="{Binding Source={x:Static properties:Settings.Default}, Path=Longitude, Mode=TwoWay}"/>
+            </Grid>
+
+            <!-- Display Settings -->
+            <TextBlock Text="Display Settings" 
+                       FontSize="14" 
+                       FontWeight="Bold" 
+                       Margin="0,10,0,10"/>
+
+            <!-- Temperature Unit -->
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Temperature Unit:" 
+                           VerticalAlignment="Center"/>
+                <ComboBox Grid.Column="1" 
+                          SelectedItem="{Binding Source={x:Static properties:Settings.Default}, Path=TemperatureUnit, Mode=TwoWay}">
+                    <ComboBoxItem Content="Celsius" IsSelected="True"/>
+                    <ComboBoxItem Content="Fahrenheit"/>
+                </ComboBox>
+            </Grid>
+
+            <!-- Visible Metrics Section -->
+            <TextBlock Text="Visible Weather Metrics" 
+                       FontSize="14" 
+                       FontWeight="Bold" 
+                       Margin="0,10,0,10"/>
+
+            <Grid Margin="20,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <CheckBox Grid.Row="0" Grid.Column="0" 
+                          IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=ShowHumidity, Mode=TwoWay}"
+                          VerticalAlignment="Center" Margin="0,3,5,3"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="Show Humidity" VerticalAlignment="Center" Margin="0,3,0,3"/>
+
+                <CheckBox Grid.Row="1" Grid.Column="0" 
+                          IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=ShowClouds, Mode=TwoWay}"
+                          VerticalAlignment="Center" Margin="0,3,5,3"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="Show Cloud Coverage" VerticalAlignment="Center" Margin="0,3,0,3"/>
+
+                <CheckBox Grid.Row="2" Grid.Column="0" 
+                          IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=ShowDewPoint, Mode=TwoWay}"
+                          VerticalAlignment="Center" Margin="0,3,5,3"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="Show Dew Point" VerticalAlignment="Center" Margin="0,3,0,3"/>
+
+                <CheckBox Grid.Row="3" Grid.Column="0" 
+                          IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=ShowDewRisk, Mode=TwoWay}"
+                          VerticalAlignment="Center" Margin="0,3,5,3"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="Show Dew Risk (Delta)" VerticalAlignment="Center" Margin="0,3,0,3"/>
+
+                <CheckBox Grid.Row="4" Grid.Column="0" 
+                          IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=ShowWind, Mode=TwoWay}"
+                          VerticalAlignment="Center" Margin="0,3,5,3"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="Show Wind Speed" VerticalAlignment="Center" Margin="0,3,0,3"/>
+
+                <CheckBox Grid.Row="5" Grid.Column="0" 
+                          IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=ShowWindDirection, Mode=TwoWay}"
+                          VerticalAlignment="Center" Margin="0,3,5,3"/>
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="Show Wind Direction (Compass)" VerticalAlignment="Center" Margin="0,3,0,3"/>
+
+                <CheckBox Grid.Row="6" Grid.Column="0" 
+                          IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=ShowForecast, Mode=TwoWay}"
+                          VerticalAlignment="Center" Margin="0,3,5,3"/>
+                <TextBlock Grid.Row="6" Grid.Column="1" Text="Show 24-Hour Forecast" VerticalAlignment="Center" Margin="0,3,0,3"/>
+            </Grid>
+
+            <!-- Save Button -->
+            <Button Content="Save Settings" 
+                    Width="120" 
+                    HorizontalAlignment="Left" 
+                    Margin="0,20,0,0"
+                    Click="SaveButton_Click"/>
+
+            <!-- Instructions -->
+            <Border BorderBrush="Gray" 
+                    BorderThickness="1" 
+                    Padding="10" 
+                    Margin="0,20,0,0" 
+                    Background="#22FFFFFF">
+                <StackPanel>
+                    <TextBlock Text="Instructions:" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap">
+                        1. Sign up for a free API key at OpenWeatherMap.org
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="0,5,0,0">
+                        2. Enter your API key above
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="0,5,0,0">
+                        3. Set your observation location (latitude/longitude)
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="0,5,0,0">
+                        4. Click Save Settings
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Margin="0,5,0,0">
+                        5. Find the NINA Weather Plugin panel in the Imaging tab
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

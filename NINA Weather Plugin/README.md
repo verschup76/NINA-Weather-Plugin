@@ -1,0 +1,2 @@
+﻿# NINA Weather Plugin
+
